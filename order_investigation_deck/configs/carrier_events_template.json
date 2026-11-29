@@ -1,0 +1,33 @@
+{
+  "index_patterns": [
+    "carrier_events*"
+  ],
+  "template": {
+    "settings": {
+      "number_of_shards": 1,
+      "number_of_replicas": 1
+    },
+    "mappings": {
+      "properties": {
+        "event_id": {
+          "type": "keyword"
+        },
+        "tracking_no": {
+          "type": "keyword"
+        },
+        "event_type": {
+          "type": "keyword"
+        },
+        "occurred_at": {
+          "type": "date"
+        },
+        "location": {
+          "type": "keyword"
+        },
+        "note": {
+          "type": "text"
+        }
+      }
+    }
+  }
+}

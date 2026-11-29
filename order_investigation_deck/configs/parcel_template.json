@@ -1,0 +1,44 @@
+{
+  "index_patterns": [
+    "parcels*"
+  ],
+  "template": {
+    "settings": {
+      "number_of_shards": 1,
+      "number_of_replicas": 1
+    },
+    "mappings": {
+      "properties": {
+        "parcel_id": {
+          "type": "keyword"
+        },
+        "order_id": {
+          "type": "keyword"
+        },
+        "carrier": {
+          "type": "keyword"
+        },
+        "tracking_no": {
+          "type": "keyword"
+        },
+        "warehouse": {
+          "type": "keyword"
+        },
+        "created_at": {
+          "type": "date"
+        },
+        "contents": {
+          "type": "nested",
+          "properties": {
+            "line_id": {
+              "type": "keyword"
+            },
+            "qty": {
+              "type": "integer"
+            }
+          }
+        }
+      }
+    }
+  }
+}
