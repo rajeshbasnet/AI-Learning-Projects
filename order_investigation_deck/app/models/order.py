@@ -1,8 +1,8 @@
 from pydantic import BaseModel
 from datetime import date, datetime
 
-from customer import Customer
-from line import Line
+from order_investigation_deck.app.models.customer import Customer
+from order_investigation_deck.app.models.line import Line
 
 
 class Order(BaseModel):

@@ -1,0 +1,654 @@
+{
+  "orders": [
+    {
+      "order_id": "O-218",
+      "customer": {
+        "customer_id": "C-12",
+        "name": "Daniel Kim",
+        "email": "daniel.kim@example.com"
+      },
+      "placed_at": "2026-11-20T14:05:00Z",
+      "status": "delivered",
+      "lines": [
+        {
+          "line_id": "L1",
+          "sku": "DESK-OAK-140",
+          "name": "Oak standing desk",
+          "qty": 1,
+          "unit_price": 549.0
+        },
+        {
+          "line_id": "L2",
+          "sku": "STAND-ALU",
+          "name": "Aluminium monitor stand",
+          "qty": 1,
+          "unit_price": 49.0
+        }
+      ]
+    },
+    {
+      "order_id": "O-305",
+      "customer": {
+        "customer_id": "C-31",
+        "name": "Priya Shah",
+        "email": "priya.shah@example.com"
+      },
+      "placed_at": "2026-11-18T09:20:00Z",
+      "status": "delivered",
+      "lines": [
+        {
+          "line_id": "L1",
+          "sku": "CHAIR-MESH-BLK",
+          "name": "Mesh task chair",
+          "qty": 4,
+          "unit_price": 189.0
+        }
+      ]
+    },
+    {
+      "order_id": "O-377",
+      "customer": {
+        "customer_id": "C-77",
+        "name": "Maya Patel",
+        "email": "maya.patel@example.com"
+      },
+      "placed_at": "2026-11-03T16:00:00Z",
+      "status": "delivered",
+      "lines": [
+        {
+          "line_id": "L1",
+          "sku": "SHELF-WAL-5",
+          "name": "Walnut bookshelf",
+          "qty": 1,
+          "unit_price": 239.0
+        }
+      ]
+    },
+    {
+      "order_id": "O-398",
+      "customer": {
+        "customer_id": "C-77",
+        "name": "Maya Patel",
+        "email": "maya.patel@example.com"
+      },
+      "placed_at": "2026-11-05T11:30:00Z",
+      "status": "delivered",
+      "lines": [
+        {
+          "line_id": "L1",
+          "sku": "LAMP-DESK-BRS",
+          "name": "Brass desk lamp",
+          "qty": 1,
+          "unit_price": 69.0
+        }
+      ]
+    },
+    {
+      "order_id": "O-412",
+      "customer": {
+        "customer_id": "C-77",
+        "name": "Maya Patel",
+        "email": "maya.patel@example.com"
+      },
+      "placed_at": "2026-11-19T20:10:00Z",
+      "status": "shipped",
+      "lines": [
+        {
+          "line_id": "L1",
+          "sku": "LAMP-ARC-BRS",
+          "name": "Arc floor lamp",
+          "qty": 1,
+          "unit_price": 129.0
+        },
+        {
+          "line_id": "L2",
+          "sku": "BULB-LED-3",
+          "name": "LED bulb 3-pack",
+          "qty": 1,
+          "unit_price": 14.99
+        }
+      ]
+    },
+    {
+      "order_id": "O-150",
+      "customer": {
+        "customer_id": "C-40",
+        "name": "Tom Reyes",
+        "email": "tom.reyes@example.com"
+      },
+      "placed_at": "2026-11-10T13:00:00Z",
+      "status": "delivered",
+      "lines": [
+        {
+          "line_id": "L1",
+          "sku": "KB-ERGO",
+          "name": "Ergonomic keyboard",
+          "qty": 1,
+          "unit_price": 89.0
+        },
+        {
+          "line_id": "L2",
+          "sku": "MOUSE-WL",
+          "name": "Wireless mouse",
+          "qty": 1,
+          "unit_price": 29.0
+        }
+      ]
+    },
+    {
+      "order_id": "O-461",
+      "customer": {
+        "customer_id": "C-63",
+        "name": "Omar Haddad",
+        "email": "omar.haddad@example.com"
+      },
+      "placed_at": "2026-11-21T10:45:00Z",
+      "status": "delivered",
+      "lines": [
+        {
+          "line_id": "L1",
+          "sku": "SPK-BOOK-PR",
+          "name": "Bookshelf speakers (pair)",
+          "qty": 1,
+          "unit_price": 199.0
+        },
+        {
+          "line_id": "L2",
+          "sku": "SPK-STAND",
+          "name": "Speaker stand",
+          "qty": 2,
+          "unit_price": 45.0
+        }
+      ]
+    },
+    {
+      "order_id": "O-509",
+      "customer": {
+        "customer_id": "C-55",
+        "name": "Lena Vogel",
+        "email": "lena.vogel@example.com"
+      },
+      "placed_at": "2026-11-26T18:30:00Z",
+      "status": "placed",
+      "lines": [
+        {
+          "line_id": "L1",
+          "sku": "MON-27-4K",
+          "name": "27-inch 4K monitor",
+          "qty": 1,
+          "unit_price": 329.0
+        }
+      ]
+    }
+  ],
+  "parcels": [
+    {
+      "parcel_id": "PK-7",
+      "order_id": "O-218",
+      "carrier": "UPS",
+      "tracking_no": "1Z999AA10000000007",
+      "warehouse": "WH-EAST",
+      "created_at": "2026-11-21T10:00:00Z",
+      "contents": [
+        {
+          "line_id": "L2",
+          "qty": 1
+        }
+      ]
+    },
+    {
+      "parcel_id": "PK-8",
+      "order_id": "O-218",
+      "carrier": "UPS",
+      "tracking_no": "1Z999AA10000000008",
+      "warehouse": "WH-EAST",
+      "created_at": "2026-11-23T09:12:00Z",
+      "contents": [
+        {
+          "line_id": "L1",
+          "qty": 1
+        }
+      ]
+    },
+    {
+      "parcel_id": "PK-11",
+      "order_id": "O-305",
+      "carrier": "FedEx",
+      "tracking_no": "771200000011",
+      "warehouse": "WH-WEST",
+      "created_at": "2026-11-19T11:00:00Z",
+      "contents": [
+        {
+          "line_id": "L1",
+          "qty": 2
+        }
+      ]
+    },
+    {
+      "parcel_id": "PK-12",
+      "order_id": "O-305",
+      "carrier": "FedEx",
+      "tracking_no": "771200000012",
+      "warehouse": "WH-WEST",
+      "created_at": "2026-11-22T10:30:00Z",
+      "contents": [
+        {
+          "line_id": "L1",
+          "qty": 2
+        }
+      ]
+    },
+    {
+      "parcel_id": "PK-15",
+      "order_id": "O-377",
+      "carrier": "UPS",
+      "tracking_no": "1Z999AA10000000015",
+      "warehouse": "WH-CENTRAL",
+      "created_at": "2026-11-04T09:00:00Z",
+      "contents": [
+        {
+          "line_id": "L1",
+          "qty": 1
+        }
+      ]
+    },
+    {
+      "parcel_id": "PK-16",
+      "order_id": "O-398",
+      "carrier": "UPS",
+      "tracking_no": "1Z999AA10000000016",
+      "warehouse": "WH-CENTRAL",
+      "created_at": "2026-11-06T10:00:00Z",
+      "contents": [
+        {
+          "line_id": "L1",
+          "qty": 1
+        }
+      ]
+    },
+    {
+      "parcel_id": "PK-20",
+      "order_id": "O-412",
+      "carrier": "UPS",
+      "tracking_no": "1Z999AA10000000020",
+      "warehouse": "WH-CENTRAL",
+      "created_at": "2026-11-20T09:30:00Z",
+      "contents": [
+        {
+          "line_id": "L1",
+          "qty": 1
+        },
+        {
+          "line_id": "L2",
+          "qty": 1
+        }
+      ]
+    },
+    {
+      "parcel_id": "PK-3",
+      "order_id": "O-150",
+      "carrier": "USPS",
+      "tracking_no": "9400100000000000000003",
+      "warehouse": "WH-EAST",
+      "created_at": "2026-11-11T09:00:00Z",
+      "contents": [
+        {
+          "line_id": "L1",
+          "qty": 1
+        },
+        {
+          "line_id": "L2",
+          "qty": 1
+        }
+      ]
+    },
+    {
+      "parcel_id": "PK-25",
+      "order_id": "O-461",
+      "carrier": "FedEx",
+      "tracking_no": "771200000025",
+      "warehouse": "WH-EAST",
+      "created_at": "2026-11-22T09:00:00Z",
+      "contents": [
+        {
+          "line_id": "L1",
+          "qty": 1
+        },
+        {
+          "line_id": "L2",
+          "qty": 1
+        }
+      ]
+    }
+  ],
+  "carrier_events": [
+    {
+      "event_id": "EV-PK-7-1",
+      "tracking_no": "1Z999AA10000000007",
+      "event_type": "label_created",
+      "occurred_at": "2026-11-21T10:05:00Z",
+      "location": "Newark, NJ",
+      "note": ""
+    },
+    {
+      "event_id": "EV-PK-7-2",
+      "tracking_no": "1Z999AA10000000007",
+      "event_type": "picked_up",
+      "occurred_at": "2026-11-21T18:30:00Z",
+      "location": "Newark, NJ",
+      "note": ""
+    },
+    {
+      "event_id": "EV-PK-7-3",
+      "tracking_no": "1Z999AA10000000007",
+      "event_type": "in_transit",
+      "occurred_at": "2026-11-22T06:40:00Z",
+      "location": "Philadelphia, PA",
+      "note": ""
+    },
+    {
+      "event_id": "EV-PK-7-4",
+      "tracking_no": "1Z999AA10000000007",
+      "event_type": "out_for_delivery",
+      "occurred_at": "2026-11-24T08:00:00Z",
+      "location": "Boston, MA",
+      "note": ""
+    },
+    {
+      "event_id": "EV-PK-7-5",
+      "tracking_no": "1Z999AA10000000007",
+      "event_type": "delivered",
+      "occurred_at": "2026-11-24T13:42:00Z",
+      "location": "Boston, MA",
+      "note": "Left at front door"
+    },
+    {
+      "event_id": "EV-PK-8-1",
+      "tracking_no": "1Z999AA10000000008",
+      "event_type": "label_created",
+      "occurred_at": "2026-11-23T09:15:00Z",
+      "location": "Newark, NJ",
+      "note": ""
+    },
+    {
+      "event_id": "EV-PK-11-1",
+      "tracking_no": "771200000011",
+      "event_type": "label_created",
+      "occurred_at": "2026-11-19T11:05:00Z",
+      "location": "Reno, NV",
+      "note": ""
+    },
+    {
+      "event_id": "EV-PK-11-2",
+      "tracking_no": "771200000011",
+      "event_type": "picked_up",
+      "occurred_at": "2026-11-19T19:10:00Z",
+      "location": "Reno, NV",
+      "note": ""
+    },
+    {
+      "event_id": "EV-PK-11-3",
+      "tracking_no": "771200000011",
+      "event_type": "in_transit",
+      "occurred_at": "2026-11-21T04:30:00Z",
+      "location": "Salt Lake City, UT",
+      "note": ""
+    },
+    {
+      "event_id": "EV-PK-11-4",
+      "tracking_no": "771200000011",
+      "event_type": "out_for_delivery",
+      "occurred_at": "2026-11-25T07:50:00Z",
+      "location": "Denver, CO",
+      "note": ""
+    },
+    {
+      "event_id": "EV-PK-11-5",
+      "tracking_no": "771200000011",
+      "event_type": "delivered",
+      "occurred_at": "2026-11-25T15:02:00Z",
+      "location": "Denver, CO",
+      "note": "Signed by: P SHAH"
+    },
+    {
+      "event_id": "EV-PK-12-1",
+      "tracking_no": "771200000012",
+      "event_type": "label_created",
+      "occurred_at": "2026-11-22T10:35:00Z",
+      "location": "Reno, NV",
+      "note": ""
+    },
+    {
+      "event_id": "EV-PK-12-2",
+      "tracking_no": "771200000012",
+      "event_type": "picked_up",
+      "occurred_at": "2026-11-23T18:45:00Z",
+      "location": "Reno, NV",
+      "note": ""
+    },
+    {
+      "event_id": "EV-PK-12-3",
+      "tracking_no": "771200000012",
+      "event_type": "in_transit",
+      "occurred_at": "2026-11-24T05:15:00Z",
+      "location": "Salt Lake City, UT",
+      "note": ""
+    },
+    {
+      "event_id": "EV-PK-12-4",
+      "tracking_no": "771200000012",
+      "event_type": "in_transit",
+      "occurred_at": "2026-11-26T12:00:00Z",
+      "location": "Grand Junction, CO",
+      "note": ""
+    },
+    {
+      "event_id": "EV-PK-12-5",
+      "tracking_no": "771200000012",
+      "event_type": "out_for_delivery",
+      "occurred_at": "2026-11-28T08:10:00Z",
+      "location": "Denver, CO",
+      "note": ""
+    },
+    {
+      "event_id": "EV-PK-15-1",
+      "tracking_no": "1Z999AA10000000015",
+      "event_type": "label_created",
+      "occurred_at": "2026-11-04T09:05:00Z",
+      "location": "Columbus, OH",
+      "note": ""
+    },
+    {
+      "event_id": "EV-PK-15-2",
+      "tracking_no": "1Z999AA10000000015",
+      "event_type": "picked_up",
+      "occurred_at": "2026-11-04T17:20:00Z",
+      "location": "Columbus, OH",
+      "note": ""
+    },
+    {
+      "event_id": "EV-PK-15-3",
+      "tracking_no": "1Z999AA10000000015",
+      "event_type": "in_transit",
+      "occurred_at": "2026-11-05T22:10:00Z",
+      "location": "Indianapolis, IN",
+      "note": ""
+    },
+    {
+      "event_id": "EV-PK-15-4",
+      "tracking_no": "1Z999AA10000000015",
+      "event_type": "out_for_delivery",
+      "occurred_at": "2026-11-08T08:30:00Z",
+      "location": "Chicago, IL",
+      "note": ""
+    },
+    {
+      "event_id": "EV-PK-15-5",
+      "tracking_no": "1Z999AA10000000015",
+      "event_type": "delivered",
+      "occurred_at": "2026-11-08T12:15:00Z",
+      "location": "Chicago, IL",
+      "note": "Delivered to front desk"
+    },
+    {
+      "event_id": "EV-PK-16-1",
+      "tracking_no": "1Z999AA10000000016",
+      "event_type": "label_created",
+      "occurred_at": "2026-11-06T10:05:00Z",
+      "location": "Columbus, OH",
+      "note": ""
+    },
+    {
+      "event_id": "EV-PK-16-2",
+      "tracking_no": "1Z999AA10000000016",
+      "event_type": "picked_up",
+      "occurred_at": "2026-11-06T18:00:00Z",
+      "location": "Columbus, OH",
+      "note": ""
+    },
+    {
+      "event_id": "EV-PK-16-3",
+      "tracking_no": "1Z999AA10000000016",
+      "event_type": "in_transit",
+      "occurred_at": "2026-11-07T21:40:00Z",
+      "location": "Indianapolis, IN",
+      "note": ""
+    },
+    {
+      "event_id": "EV-PK-16-4",
+      "tracking_no": "1Z999AA10000000016",
+      "event_type": "out_for_delivery",
+      "occurred_at": "2026-11-09T08:20:00Z",
+      "location": "Chicago, IL",
+      "note": ""
+    },
+    {
+      "event_id": "EV-PK-16-5",
+      "tracking_no": "1Z999AA10000000016",
+      "event_type": "delivered",
+      "occurred_at": "2026-11-09T11:05:00Z",
+      "location": "Chicago, IL",
+      "note": "Delivered to front desk"
+    },
+    {
+      "event_id": "EV-PK-20-1",
+      "tracking_no": "1Z999AA10000000020",
+      "event_type": "label_created",
+      "occurred_at": "2026-11-20T09:35:00Z",
+      "location": "Columbus, OH",
+      "note": ""
+    },
+    {
+      "event_id": "EV-PK-20-2",
+      "tracking_no": "1Z999AA10000000020",
+      "event_type": "picked_up",
+      "occurred_at": "2026-11-20T17:50:00Z",
+      "location": "Columbus, OH",
+      "note": ""
+    },
+    {
+      "event_id": "EV-PK-20-3",
+      "tracking_no": "1Z999AA10000000020",
+      "event_type": "in_transit",
+      "occurred_at": "2026-11-22T03:15:00Z",
+      "location": "Chicago, IL",
+      "note": ""
+    },
+    {
+      "event_id": "EV-PK-20-4",
+      "tracking_no": "1Z999AA10000000020",
+      "event_type": "out_for_delivery",
+      "occurred_at": "2026-11-26T08:05:00Z",
+      "location": "Chicago, IL",
+      "note": ""
+    },
+    {
+      "event_id": "EV-PK-20-5",
+      "tracking_no": "1Z999AA10000000020",
+      "event_type": "exception",
+      "occurred_at": "2026-11-26T16:20:00Z",
+      "location": "Chicago, IL",
+      "note": "Address incomplete - apartment/unit number missing. Held at local facility."
+    },
+    {
+      "event_id": "EV-PK-3-1",
+      "tracking_no": "9400100000000000000003",
+      "event_type": "label_created",
+      "occurred_at": "2026-11-11T09:05:00Z",
+      "location": "Newark, NJ",
+      "note": ""
+    },
+    {
+      "event_id": "EV-PK-3-2",
+      "tracking_no": "9400100000000000000003",
+      "event_type": "picked_up",
+      "occurred_at": "2026-11-11T16:30:00Z",
+      "location": "Newark, NJ",
+      "note": ""
+    },
+    {
+      "event_id": "EV-PK-3-3",
+      "tracking_no": "9400100000000000000003",
+      "event_type": "in_transit",
+      "occurred_at": "2026-11-12T23:00:00Z",
+      "location": "Harrisburg, PA",
+      "note": ""
+    },
+    {
+      "event_id": "EV-PK-3-4",
+      "tracking_no": "9400100000000000000003",
+      "event_type": "out_for_delivery",
+      "occurred_at": "2026-11-14T07:45:00Z",
+      "location": "Pittsburgh, PA",
+      "note": ""
+    },
+    {
+      "event_id": "EV-PK-3-5",
+      "tracking_no": "9400100000000000000003",
+      "event_type": "delivered",
+      "occurred_at": "2026-11-14T14:20:00Z",
+      "location": "Pittsburgh, PA",
+      "note": "In mailbox"
+    },
+    {
+      "event_id": "EV-PK-25-1",
+      "tracking_no": "771200000025",
+      "event_type": "label_created",
+      "occurred_at": "2026-11-22T09:05:00Z",
+      "location": "Newark, NJ",
+      "note": ""
+    },
+    {
+      "event_id": "EV-PK-25-2",
+      "tracking_no": "771200000025",
+      "event_type": "picked_up",
+      "occurred_at": "2026-11-22T17:40:00Z",
+      "location": "Newark, NJ",
+      "note": ""
+    },
+    {
+      "event_id": "EV-PK-25-3",
+      "tracking_no": "771200000025",
+      "event_type": "in_transit",
+      "occurred_at": "2026-11-23T20:30:00Z",
+      "location": "Hartford, CT",
+      "note": ""
+    },
+    {
+      "event_id": "EV-PK-25-4",
+      "tracking_no": "771200000025",
+      "event_type": "out_for_delivery",
+      "occurred_at": "2026-11-25T08:10:00Z",
+      "location": "Providence, RI",
+      "note": ""
+    },
+    {
+      "event_id": "EV-PK-25-5",
+      "tracking_no": "771200000025",
+      "event_type": "delivered",
+      "occurred_at": "2026-11-25T12:55:00Z",
+      "location": "Providence, RI",
+      "note": "Left with neighbour"
+    }
+  ]
+}

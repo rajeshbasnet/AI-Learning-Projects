@@ -1,0 +1,1 @@
+INDICES_NAME = ["orders", "parcels", "carrier_events"]
