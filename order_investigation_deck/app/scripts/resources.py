@@ -1,12 +1,12 @@
 INDEX_ALIAS = {
     "orders": {
-        "alias": "ORDER",
-        "writable_alias" : "ORDER_W",
+        "alias": "ORDERS",
+        "writable_alias" : "ORDERS_W",
         "template_file": "order_template.json"
     },
     "parcels": {
-        "alias": "PARCEL",
-        "writable_alias" : "PARCEL_W",
+        "alias": "PARCELS",
+        "writable_alias" : "PARCELS_W",
         "template_file": "parcel_template.json"
 
     },

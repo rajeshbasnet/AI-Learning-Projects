@@ -1,4 +1,4 @@
-services:
+ services:
   opensearch:
     image: opensearchproject/opensearch:latest
     container_name: opensearch-container
