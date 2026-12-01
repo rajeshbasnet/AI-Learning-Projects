@@ -26,6 +26,7 @@ def get_parcel_by_order_id(order_id: str) -> list[dict[str, Any]]:
                 }
             }
         )
+        print(response, flush=True)
         return response["hits"]["hits"] if response["hits"]["total"]["value"] >= 1 else []
     except OpenSearchException as e:
         raise RuntimeError(f"ERROR: {e}") from e
@@ -117,5 +118,3 @@ def _get_tracking_no_by_parcel_id(parcel_id: str) -> str:
         raise RuntimeError(f"ERROR: {e}") from e
 
 
-if __name__ == "__main__":
-    print(get_orders_by_params("C-77", "lamp", "2026-11-16", "2026-11-22"))

@@ -10,26 +10,26 @@ from order_investigation_deck.app.scripts.bulk_index_test_data import bulk_index
 create_indices()
 
 # Index filler data into respective index
-bulk_index_filler_data()
+# bulk_index_filler_data()
 
 app = FastAPI()
 
+@app.get("/orders/search")
+def get_orders(customer_id: str | None, item: str | None, placed_from: str | None, placed_to: str | None):
+    return get_orders_by_params(customer_id, item, placed_from, placed_to)
+
 
 @app.get("/orders/{order_id}")
-def get_order_by_id(order_id: str):
+def get_order(order_id: str):
     return get_order_by_id(order_id)
 
 
-@app.get("orders/{order_id}/parcels")
-def get_parcel_by_order_id(order_id: str):
+@app.get("/orders/{order_id}/parcels")
+def get_parcel(order_id: str):
     return get_parcel_by_order_id(order_id)
 
 
-@app.get("parcels/{parcel_id}/events")
-def get_events_by_parcel_id(parcel_id: str):
+@app.get("/parcels/{parcel_id}/events")
+def get_events(parcel_id: str):
     return get_events_by_parcel_id(parcel_id)
 
-
-@app.get("/orders/search")
-def get_orders(customer_id: str, item: str, placed_from: str, placed_to: str):
-    return get_orders_by_params(customer_id, item, placed_from, placed_to)
