@@ -1,0 +1,86 @@
+{
+  "index_patterns": [
+    "products*"
+  ],
+  "template": {
+    "settings": {
+      "index": {
+        "knn": true
+      },
+      "number_of_shards": 1,
+      "number_of_replicas": 1
+    },
+    "mappings": {
+      "properties": {
+        "sku": {
+          "type": "keyword"
+        },
+        "name": {
+          "type": "text"
+        },
+        "brand": {
+          "type": "keyword"
+        },
+        "model_code": {
+          "type": "keyword",
+          "fields": {
+            "text": {
+              "type": "text"
+            }
+          }
+        },
+        "category": {
+          "type": "keyword"
+        },
+        "description": {
+          "type": "text"
+        },
+        "specs": {
+          "properties": {
+            "laptop_max_in": {
+              "type": "float"
+            },
+            "volume_l": {
+              "type": "float"
+            },
+            "weight_kg": {
+              "type": "float"
+            },
+            "opening": {
+              "type": "keyword"
+            },
+            "water_resistance": {
+              "type": "keyword"
+            }
+          }
+        },
+        "variants": {
+          "type": "nested",
+          "properties": {
+            "variant_id": {
+              "type": "keyword"
+            },
+            "color": {
+              "type": "keyword"
+            },
+            "price": {
+              "type": "float"
+            },
+            "in_stock": {
+              "type": "boolean"
+            }
+          }
+        },
+        "embedding": {
+          "type": "knn_vector",
+          "dimension": 768,
+          "method": {
+            "name": "hnsw",
+            "engine": "lucene",
+            "space_type": "cosinesimil"
+          }
+        }
+      }
+    }
+  }
+}

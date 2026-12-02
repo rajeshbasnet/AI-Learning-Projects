@@ -5,7 +5,6 @@ from opensearchpy.exceptions import OpenSearchException
 from order_investigation_deck.app.clients.opensearch_client import os_client
 from order_investigation_deck.app.util.util import ORDER_INDEX_NAME, PARCEL_INDEX_NAME, CARRIER_EVENT_INDEX_NAME
 
-
 def get_order_by_id(order_id: str) -> dict[str, Any]:
     try:
         response = os_client.get(index=ORDER_INDEX_NAME, id=order_id)

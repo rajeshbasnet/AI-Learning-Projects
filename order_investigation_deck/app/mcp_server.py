@@ -17,8 +17,13 @@ def get_order(order_id: str) -> dict:
 
 @mcp.tool()
 def get_parcels(order_id: str):
-    """Get parcels from order id
-    Use when you know the order ID to fetch parcels. e.g.O-218"""
+    """Get all parcels using order_id. Returns each parcel's items, carrier, warehouse, created_at, tracking_no, contents.
+    Contents inside parcel has line_id and qty(quantity). Use line_id and qty inside contents of parcel to verify qty of
+    orders shipped into parcel.Order might contain 2 qty item but only one item might be inside parcel. An order can ship
+    in multiple parcels. Use this to find which parcel contains a specific item or use it to find tracking details with that parcel's tracking_no.
+    An order can be shipped into two parcel so if one parcel is 'delivered' the order status changes to 'delivered' however
+    another parcel might be in 'picked' status. So we need to check tracking details even if order status is 'delivered'
+    Use when you know the order_id to fetch parcels details. e.g.O-218"""
     response = http.get(f"/orders/{order_id}/parcels")
     re = response.raise_for_status()
     return re.json()
@@ -26,9 +31,12 @@ def get_parcels(order_id: str):
 
 @mcp.tool()
 def get_events(parcel_id: str):
-    """Get carrier events from parcel id
-    Use when you know parcel ID. We need parcel ID to retrieve tracking no
-    which will be used to fetch carrier events(has tracking no)."""
+    """Get tracking details from parcel id
+    Returns all tracking details like event type, tracking status, event_id and location. A parcel will have
+    multiple tracking status based on shipment (label_created, picked_up, in_transit, out_for_delivery, delivered).
+    An order can be shipped into two parcel so if one parcel is 'delivered' the order status changes to 'delivered' however
+    another parcel might be in 'picked' status. So we need to check tracking details even if order status is 'delivered'
+    Use when you know parcel_id in order to fetch tracking details. e.g. PK-77"""
     response = http.get(f"/parcels/{parcel_id}/events")
     re = response.raise_for_status()
     return re.json()

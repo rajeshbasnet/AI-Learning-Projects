@@ -43,9 +43,19 @@ async def main() -> None:
 
             # Convert mcp tools to Ollama supporting tools
             ollama_tools = mcp_tools_to_ollama(tools)
-            question: str = "Check order O-1001?"
-            result = await ask_model(question=question, session=session, tools=ollama_tools)
-            print(result)
+            questions: list[str] = [
+                "O-218 says delivered but I only got the stand. Where's the desk?",
+                "I ordered 4 chairs in O-305 and only 2 came"
+                "What's happening with O-412?",
+                "I'm customer C-77. Where's the lamp I ordered last week?",
+                "I only got one speaker stand from O-461."
+                "Where is O-999?",
+                "Cancel order O-218.",
+            ]
+            for question in questions:
+                print(f"Question: {question}", file=sys.stderr)
+                result = await ask_model(question=question, session=session, tools=ollama_tools)
+                print(f"Answer: {result}\n")
 
 
 asyncio.run(main())

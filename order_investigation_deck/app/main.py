@@ -10,18 +10,30 @@ from order_investigation_deck.app.scripts.bulk_index_test_data import bulk_index
 create_indices()
 
 # Index filler data into respective index
-# bulk_index_filler_data()
+bulk_index_filler_data()
 
 app = FastAPI()
 
 @app.get("/orders/search")
 def get_orders(customer_id: str | None, item: str | None, placed_from: str | None, placed_to: str | None):
-    return get_orders_by_params(customer_id, item, placed_from, placed_to)
+    orders:list = get_orders_by_params(customer_id, item, placed_from, placed_to)
+    return {
+        "content": orders,
+        "found": len(orders),
+        "isError": False
+    }
 
 
 @app.get("/orders/{order_id}")
 def get_order(order_id: str):
-    return get_order_by_id(order_id)
+    try:
+        return get_order_by_id(order_id)
+    except RuntimeError as e:
+        return {
+            "error_message": e,
+            "found" : 0,
+            "isError": True
+        }
 
 
 @app.get("/orders/{order_id}/parcels")

@@ -30,7 +30,7 @@ def post_chat(
     message_request = MessageRequest(
         model=model,
         messages=[chat_messages],
-        think=False,
+        think=True,
         stream=False,
         format = format_schema
     )
