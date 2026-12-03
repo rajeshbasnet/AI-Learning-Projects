@@ -1,0 +1,3 @@
+from catalog_finder.app.scripts.os_startup_action import bulk_index_catalog_products
+
+bulk_index_catalog_products()
