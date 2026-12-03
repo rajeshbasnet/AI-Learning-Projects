@@ -26,17 +26,18 @@ def bulk_index_catalog_products():
         for index, product in enumerate(products, start=0):
             product_with_embedding = ProductWithEmbedding(**product.model_dump(), embedding=vectors[index])
             indexing_data: list[Any] = [
-                {"index": {"_index": "products", "_id": product.sku}},
+                {"index": {"_index": "PRODUCT_W", "_id": product.sku}},
                 product_with_embedding.model_dump_json()
             ]
             bulk_index_products.extend(indexing_data)
 
     if bulk_index_products:
         _bulk_index(bulk_index_products)
+        print("Bulk indexing completed successfully")
 
 def _bulk_index(products_with_embedding: list) -> None:
     try:
-        os_client.bulk(body=products_with_embedding, index="products")
+        os_client.bulk(body=products_with_embedding, index="PRODUCT_W")
         ## todo: handle failures
     except OpenSearchException as e:
         raise RuntimeError(f"ERROR: {e}")
@@ -48,7 +49,7 @@ def _create_indices():
             return
 
         os_client.indices.create(index="products")
-        os_client.indices.update_aliases(index="products", body={
+        os_client.indices.update_aliases(body={
             "actions": [
                 {
                     "add": {
@@ -67,5 +68,6 @@ def _create_indices():
         })
     except OpenSearchException as e:
         raise RuntimeError(f"ERROR: {e}")
+
 
 

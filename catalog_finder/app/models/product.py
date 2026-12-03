@@ -1,6 +1,6 @@
 from typing import Sequence
 
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 
 class Spec(BaseModel):
@@ -30,3 +30,7 @@ class Product(BaseModel):
 
 class ProductWithEmbedding(Product):
     embedding: Sequence[float] | None = None
+
+
+class ProductResultWithScore(Product):
+    score: float| None = None
