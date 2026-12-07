@@ -1,8 +1,10 @@
-from enum import Enum
+from enum import StrEnum
+from typing import TypeVar
+
 from pydantic import BaseModel
 
 
-class Category(Enum):
+class Category(StrEnum):
     ACCOUNT = "ACCOUNT"
     CANCEL = "CANCEL"
     DELIVERY = "DELIVERY"
@@ -24,3 +26,9 @@ class CustomerSupport(BaseModel):
     category: Category
     intent: str
     response: str
+    embedding: list[float] | None = None
+
+
+class SearchResponse(BaseModel):
+    num_found: int
+    docs: list[CustomerSupport]

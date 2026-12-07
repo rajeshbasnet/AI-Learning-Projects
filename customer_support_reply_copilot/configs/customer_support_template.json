@@ -1,0 +1,45 @@
+{
+  "index_patterns": [
+    "customer_support*"
+  ],
+  "template": {
+    "settings": {
+      "number_of_shards": 1,
+      "number_of_replicas": 1,
+      "index": {
+        "knn": true
+      }
+    },
+    "mappings": {
+      "properties": {
+        "id": {
+          "type": "keyword"
+        },
+        "flags": {
+          "type": "keyword"
+        },
+        "instruction": {
+          "type": "text"
+        },
+        "category": {
+          "type": "keyword"
+        },
+        "intent": {
+          "type": "keyword"
+        },
+        "response": {
+          "type": "keyword"
+        },
+        "embedding": {
+          "type": "knn_vector",
+          "dimension": 768,
+          "method": {
+            "name": "hnsw",
+            "engine": "lucene",
+            "space_type": "cosinesimil"
+          }
+        }
+      }
+    }
+  }
+}
