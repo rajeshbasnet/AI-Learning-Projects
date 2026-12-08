@@ -3,7 +3,6 @@ import heapq
 from collections import defaultdict
 
 import opensearchpy
-from fastmcp.skills import _source
 from langchain_ollama import OllamaEmbeddings
 from opensearchpy import OpenSearchException
 
@@ -116,7 +115,7 @@ def search_customer_support_examples(query: str, intent: str) -> SearchResponse:
 
     return _build_reciprocal_ranking(keyword_docs, vector_docs)
 
-def get_support_examples_by_id(doc_id: str):
+def get_support_examples_by_id(doc_id: str) -> SearchResponse:
     try:
         response = os_client.get(index="customer_support", id=doc_id, _source_excludes=["embedding"])
         return SearchResponse(num_found=1, docs=[CustomerSupport.model_validate(response["_source"])])
