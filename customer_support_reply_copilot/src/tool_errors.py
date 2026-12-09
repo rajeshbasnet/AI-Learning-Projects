@@ -18,11 +18,13 @@ import logging
 
 from typing import Callable, Awaitable
 
+import sys
 from langchain_core.tools import ToolException
 from langchain_core.messages import ToolMessage
 from langchain.tools.tool_node import ToolCallRequest
 from langchain.agents.middleware import wrap_tool_call
 
+logging.basicConfig(stream=sys.stderr, level=logging.INFO)
 log = logging.getLogger(__name__)
 
 

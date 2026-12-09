@@ -69,5 +69,8 @@ def ingest_customer_support_indexing_records():
 
     if len(indexing_records_os) >= 2:
         response = os_client.bulk(body=indexing_records_os, index="customer_support")
-        print(response["took"])
         print(response["errors"])
+
+
+if __name__ == "__main__":
+    ingest_customer_support_indexing_records()

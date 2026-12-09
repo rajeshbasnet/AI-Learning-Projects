@@ -60,6 +60,7 @@ def _perform_keyword_search(query: str, intent: str) -> SearchResponse:
 
 def _perform_vector_search(vectors: list[float]) -> SearchResponse:
     search_query = {
+        "size": 10,
         "query": {
             "knn": {
                 "embedding": {
@@ -67,6 +68,9 @@ def _perform_vector_search(vectors: list[float]) -> SearchResponse:
                     "k": 10
                 }
             }
+        },
+        "_source": {
+            "excludes": "embedding"
         }
     }
 
@@ -115,6 +119,7 @@ def search_customer_support_examples(query: str, intent: str) -> SearchResponse:
 
     return _build_reciprocal_ranking(keyword_docs, vector_docs)
 
+
 def get_support_examples_by_id(doc_id: str) -> SearchResponse:
     try:
         response = os_client.get(index="customer_support", id=doc_id, _source_excludes=["embedding"])
@@ -124,9 +129,8 @@ def get_support_examples_by_id(doc_id: str) -> SearchResponse:
     except opensearchpy.OpenSearchException as e:
         raise RuntimeError(f"Search ERROR: {e}") from e
 
-
-if __name__ == "__main__":
-    # qry = "I need to cancel my order"
-    # intent = "cancel_order"
-    # search_customer_support_examples(query=qry, intent=intent)
-    print(get_support_examples_by_id("CSR-3442"))
+# if __name__ == "__main__":
+#     qry = "I need to cancel my order"
+#     intent = "cancel_order"
+#     print(search_customer_support_examples(query=qry, intent=intent))
+#     # print(get_support_examples_by_id("CSR-34427"))
